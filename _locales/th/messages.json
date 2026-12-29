@@ -1,0 +1,117 @@
+{
+  "extName": {
+    "message": "Volume Booster — ตัวเร่งเสียงเว็บไซต์"
+  },
+  "extDescription": {
+    "message": "เร่งเสียงเว็บไซต์ได้สูงสุด 2000% แยกตามแท็บ พร้อมระบบเพิ่มเบสและป้องกันเสียงแตก"
+  },
+  "cmdVolumeUp": {
+    "message": "เพิ่มเสียงแท็บปัจจุบัน +25%"
+  },
+  "cmdVolumeDown": {
+    "message": "ลดเสียงแท็บปัจจุบัน -25%"
+  },
+  "cmdToggleMute": {
+    "message": "ปิด/เปิดเสียงแท็บปัจจุบัน"
+  },
+  "appSubtitle": {
+    "message": "ตัวเร่งเสียงเว็บไซต์"
+  },
+  "statusNormal": {
+    "message": "ปกติ"
+  },
+  "statusActive": {
+    "message": "กำลังเร่งเสียง"
+  },
+  "statusMuted": {
+    "message": "ปิดเสียง"
+  },
+  "loadingTab": {
+    "message": "กำลังโหลด..."
+  },
+  "noActiveTab": {
+    "message": "ไม่พบแท็บที่เปิดอยู่"
+  },
+  "untitledTab": {
+    "message": "ไม่มีชื่อแท็บ"
+  },
+  "restrictedNotice": {
+    "message": "หน้านี้เป็นหน้าระบบของเบราว์เซอร์ จึงไม่สามารถเร่งเสียงได้ กรุณาเปิดแท็บเว็บไซต์อื่น เช่น YouTube หรือเว็บวิดีโอ"
+  },
+  "volumeLabel": {
+    "message": "ระดับเสียง"
+  },
+  "volumeSliderAria": {
+    "message": "ปรับระดับเสียง"
+  },
+  "meterTitle": {
+    "message": "ระดับสัญญาณเสียงขาออก"
+  },
+  "clipTitle": {
+    "message": "สัญญาณเสียงถึงขีดจำกัด (แนะนำเปิดป้องกันเสียงแตก)"
+  },
+  "btnMute": {
+    "message": "ปิดเสียง"
+  },
+  "btnUnmute": {
+    "message": "เปิดเสียง"
+  },
+  "btnReset": {
+    "message": "รีเซ็ต / หยุด"
+  },
+  "btnResetTitle": {
+    "message": "คืนค่าเสียงปกติ 100% และหยุดจับเสียงแท็บนี้"
+  },
+  "bassTitle": {
+    "message": "เพิ่มเบส (Bass Boost)"
+  },
+  "bassDesc": {
+    "message": "เสริมย่านความถี่ต่ำให้เสียงทุ้มแน่นขึ้น"
+  },
+  "limiterTitle": {
+    "message": "ป้องกันเสียงแตก (Limiter)"
+  },
+  "limiterDesc": {
+    "message": "ลดอาการเสียงพร่าเมื่อเร่งเกิน 100%"
+  },
+  "tabsSectionTitle": {
+    "message": "แท็บที่มีเสียง / กำลังเร่งเสียง"
+  },
+  "tabsEmpty": {
+    "message": "ยังไม่มีแท็บที่กำลังเร่งเสียงหรือเล่นเสียง"
+  },
+  "tabRowSwitchTitle": {
+    "message": "คลิกเพื่อสลับไปยังแท็บนี้"
+  },
+  "btnStop": {
+    "message": "หยุด"
+  },
+  "footerVolume": {
+    "message": "ปรับเสียง"
+  },
+  "footerMute": {
+    "message": "ปิดเสียง"
+  },
+  "errNoPermission": {
+    "message": "ไม่ได้รับสิทธิ์จับสัญญาณเสียงจากแท็บนี้"
+  },
+  "errStartCapture": {
+    "message": "ไม่สามารถเริ่มเร่งเสียงแท็บนี้ได้"
+  },
+  "errCaptureFailed": {
+    "message": "ไม่สามารถจับเสียงแท็บนี้ได้: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGeneric": {
+    "message": "เกิดข้อผิดพลาด: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "extName": {
+    "message": "Volume Booster — 볼륨 부스터"
+  },
+  "extDescription": {
+    "message": "탭별로 웹사이트 볼륨을 최대 2000%까지 증폭합니다. 베이스 부스트 및 리미터 지원."
+  },
+  "cmdVolumeUp": {
+    "message": "현재 탭 볼륨 +25% 올리기"
+  },
+  "cmdVolumeDown": {
+    "message": "현재 탭 볼륨 -25% 내리기"
+  },
+  "cmdToggleMute": {
+    "message": "현재 탭 음소거 전환"
+  },
+  "appSubtitle": {
+    "message": "탭 오디오 증폭기"
+  },
+  "statusNormal": {
+    "message": "기본"
+  },
+  "statusActive": {
+    "message": "증폭 중"
+  },
+  "statusMuted": {
+    "message": "음소거"
+  },
+  "loadingTab": {
+    "message": "불러오는 중..."
+  },
+  "noActiveTab": {
+    "message": "활성 탭을 찾을 수 없습니다"
+  },
+  "untitledTab": {
+    "message": "제목 없는 탭"
+  },
+  "restrictedNotice": {
+    "message": "브라우저 시스템 페이지는 볼륨을 조절할 수 없습니다. YouTube 등의 웹사이트 탭으로 이동해 주세요."
+  },
+  "volumeLabel": {
+    "message": "볼륨"
+  },
+  "volumeSliderAria": {
+    "message": "볼륨 조절"
+  },
+  "meterTitle": {
+    "message": "출력 오디오 레벨"
+  },
+  "clipTitle": {
+    "message": "오디오 클리핑 발생 (리미터를 켜는 것을 권장합니다)"
+  },
+  "btnMute": {
+    "message": "음소거"
+  },
+  "btnUnmute": {
+    "message": "음소거 해제"
+  },
+  "btnReset": {
+    "message": "초기화 / 중지"
+  },
+  "btnResetTitle": {
+    "message": "볼륨을 100%로 되돌리고 이 탭의 오디오 캡처를 중지"
+  },
+  "bassTitle": {
+    "message": "베이스 부스트 (Bass Boost)"
+  },
+  "bassDesc": {
+    "message": "저음을 강화해 더 풍부한 사운드 제공"
+  },
+  "limiterTitle": {
+    "message": "리미터 (음 깨짐 방지)"
+  },
+  "limiterDesc": {
+    "message": "100% 이상 증폭 시 왜곡을 줄입니다"
+  },
+  "tabsSectionTitle": {
+    "message": "재생 중 / 증폭 중인 탭"
+  },
+  "tabsEmpty": {
+    "message": "재생 중이거나 증폭 중인 탭이 없습니다"
+  },
+  "tabRowSwitchTitle": {
+    "message": "클릭하여 이 탭으로 이동"
+  },
+  "btnStop": {
+    "message": "중지"
+  },
+  "footerVolume": {
+    "message": "볼륨"
+  },
+  "footerMute": {
+    "message": "음소거"
+  },
+  "errNoPermission": {
+    "message": "이 탭의 오디오 캡처 권한을 받지 못했습니다"
+  },
+  "errStartCapture": {
+    "message": "이 탭의 볼륨 증폭을 시작할 수 없습니다"
+  },
+  "errCaptureFailed": {
+    "message": "탭 오디오를 캡처할 수 없습니다: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGeneric": {
+    "message": "오류: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  }
+}

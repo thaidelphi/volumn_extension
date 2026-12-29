@@ -1,0 +1,117 @@
+{
+  "extName": {
+    "message": "Volume Booster"
+  },
+  "extDescription": {
+    "message": "Verstärke Website-Audio pro Tab um bis zu 2000% mit Bass-Boost und Limiter."
+  },
+  "cmdVolumeUp": {
+    "message": "Lautstärke des aktuellen Tabs +25% erhöhen"
+  },
+  "cmdVolumeDown": {
+    "message": "Lautstärke des aktuellen Tabs -25% verringern"
+  },
+  "cmdToggleMute": {
+    "message": "Aktuellen Tab stummschalten / aktivieren"
+  },
+  "appSubtitle": {
+    "message": "Tab-Audioverstärker"
+  },
+  "statusNormal": {
+    "message": "Normal"
+  },
+  "statusActive": {
+    "message": "Aktiv"
+  },
+  "statusMuted": {
+    "message": "Stumm"
+  },
+  "loadingTab": {
+    "message": "Wird geladen..."
+  },
+  "noActiveTab": {
+    "message": "Kein aktiver Tab gefunden"
+  },
+  "untitledTab": {
+    "message": "Unbenannter Tab"
+  },
+  "restrictedNotice": {
+    "message": "Systemseiten des Browsers können nicht verstärkt werden. Bitte wechsle zu einer Website wie YouTube."
+  },
+  "volumeLabel": {
+    "message": "Lautstärke"
+  },
+  "volumeSliderAria": {
+    "message": "Lautstärke anpassen"
+  },
+  "meterTitle": {
+    "message": "Ausgangspegel"
+  },
+  "clipTitle": {
+    "message": "Signal übersteuert (Limiter aktivieren, um Verzerrung zu vermeiden)"
+  },
+  "btnMute": {
+    "message": "Stumm"
+  },
+  "btnUnmute": {
+    "message": "Ton an"
+  },
+  "btnReset": {
+    "message": "Zurücksetzen"
+  },
+  "btnResetTitle": {
+    "message": "Auf 100% zurücksetzen und Audioaufnahme stoppen"
+  },
+  "bassTitle": {
+    "message": "Bass-Boost"
+  },
+  "bassDesc": {
+    "message": "Verstärkt tiefe Frequenzen für satteren Klang"
+  },
+  "limiterTitle": {
+    "message": "Limiter (Anti-Clipping)"
+  },
+  "limiterDesc": {
+    "message": "Reduziert Verzerrungen über 100%"
+  },
+  "tabsSectionTitle": {
+    "message": "Aktive / verstärkte Tabs"
+  },
+  "tabsEmpty": {
+    "message": "Derzeit keine Tabs mit Audio oder Verstärkung"
+  },
+  "tabRowSwitchTitle": {
+    "message": "Klicken, um zu diesem Tab zu wechseln"
+  },
+  "btnStop": {
+    "message": "Stopp"
+  },
+  "footerVolume": {
+    "message": "Lautstärke"
+  },
+  "footerMute": {
+    "message": "Stumm"
+  },
+  "errNoPermission": {
+    "message": "Keine Berechtigung zur Audioaufnahme für diesen Tab"
+  },
+  "errStartCapture": {
+    "message": "Audioverstärkung konnte nicht gestartet werden"
+  },
+  "errCaptureFailed": {
+    "message": "Audio konnte nicht erfasst werden: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGeneric": {
+    "message": "Fehler: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  }
+}

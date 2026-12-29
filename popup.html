@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="extName">Volume Booster</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon32.png" alt="Volume Booster" class="brand-icon" />
+        <div class="brand-text">
+          <h1>Volume Booster</h1>
+          <span class="subtitle" data-i18n="appSubtitle">Tab Audio Amplifier</span>
+        </div>
+      </div>
+      <span id="statusBadge" class="status-badge" data-i18n="statusNormal">Normal</span>
+    </header>
+
+    <section class="tab-card" id="currentTabCard">
+      <img id="tabFavicon" class="tab-favicon hidden" alt="" />
+      <div id="tabFaviconFallback" class="tab-favicon-fallback">WEB</div>
+      <div class="tab-meta">
+        <div id="tabTitle" class="tab-title" data-i18n="loadingTab">Loading...</div>
+        <div id="tabHost" class="tab-host"></div>
+      </div>
+    </section>
+
+    <div id="restrictedBanner" class="notice notice-warning hidden" data-i18n="restrictedNotice">
+      Browser system pages cannot be boosted. Please switch to a website tab such as YouTube or a video player.
+    </div>
+
+    <div id="errorBanner" class="notice notice-error hidden"></div>
+
+    <main id="controlsArea" class="card controls-card">
+      <div class="volume-display-row">
+        <div class="volume-label" data-i18n="volumeLabel">Volume</div>
+        <div id="volumeValue" class="volume-value">100<span>%</span></div>
+      </div>
+
+      <div class="meter-wrap" data-i18n-title="meterTitle" title="Output audio level">
+        <div id="meterBar" class="meter-bar"></div>
+        <div id="clipDot" class="clip-dot hidden" data-i18n-title="clipTitle" title="Audio signal is clipping (enable Limiter to prevent distortion)"></div>
+      </div>
+
+      <div class="slider-wrap">
+        <input
+          id="volumeSlider"
+          type="range"
+          min="0"
+          max="2000"
+          step="1"
+          value="100"
+          data-i18n-aria-label="volumeSliderAria"
+          aria-label="Adjust volume level"
+        />
+        <div class="slider-ticks">
+          <span>0%</span>
+          <span>500%</span>
+          <span>1000%</span>
+          <span>1500%</span>
+          <span>2000%</span>
+        </div>
+      </div>
+
+      <div class="presets" id="presets">
+        <button class="preset-btn" data-vol="100" type="button">100%</button>
+        <button class="preset-btn" data-vol="200" type="button">200%</button>
+        <button class="preset-btn" data-vol="500" type="button">500%</button>
+        <button class="preset-btn" data-vol="1000" type="button">1000%</button>
+        <button class="preset-btn" data-vol="1500" type="button">1500%</button>
+        <button class="preset-btn" data-vol="2000" type="button">2000%</button>
+      </div>
+
+      <div class="action-row">
+        <button id="muteBtn" class="btn btn-secondary" type="button">
+          <span class="btn-icon" id="muteIcon">🔇</span>
+          <span id="muteText" data-i18n="btnMute">Mute</span>
+        </button>
+        <button id="resetBtn" class="btn btn-ghost" type="button" data-i18n-title="btnResetTitle" title="Reset volume to 100% and stop capturing this tab">
+          <span data-i18n="btnReset">Reset / Stop</span>
+        </button>
+      </div>
+    </main>
+
+    <section class="card toggles-card" id="togglesArea">
+      <label class="toggle-item">
+        <div class="toggle-info">
+          <div class="toggle-title" data-i18n="bassTitle">Bass Boost</div>
+          <div class="toggle-desc" data-i18n="bassDesc">Enhance low frequencies for deeper sound</div>
+        </div>
+        <span class="switch">
+          <input id="bassToggle" type="checkbox" />
+          <span class="slider-switch"></span>
+        </span>
+      </label>
+
+      <div class="divider"></div>
+
+      <label class="toggle-item">
+        <div class="toggle-info">
+          <div class="toggle-title" data-i18n="limiterTitle">Limiter (Anti-clipping)</div>
+          <div class="toggle-desc" data-i18n="limiterDesc">Reduce distortion when boosting above 100%</div>
+        </div>
+        <span class="switch">
+          <input id="limiterToggle" type="checkbox" checked />
+          <span class="slider-switch"></span>
+        </span>
+      </label>
+    </section>
+
+    <section class="card tabs-list-card">
+      <div class="section-header">
+        <span data-i18n="tabsSectionTitle">Audible / Boosted Tabs</span>
+        <span id="activeCountBadge" class="count-badge">0</span>
+      </div>
+      <div id="tabsList" class="tabs-list">
+        <div class="empty-state" data-i18n="tabsEmpty">No tabs are currently playing or boosted</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> <span data-i18n="footerVolume">Volume</span>
+      · <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> <span data-i18n="footerMute">Mute</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

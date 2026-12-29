@@ -1,0 +1,117 @@
+{
+  "extName": {
+    "message": "Volume Booster — 音量ブースター"
+  },
+  "extDescription": {
+    "message": "タブごとにウェブサイトの音量を最大2000%まで増幅。低音ブースト・リミッター対応。"
+  },
+  "cmdVolumeUp": {
+    "message": "現在のタブの音量を +25% 上げる"
+  },
+  "cmdVolumeDown": {
+    "message": "現在のタブの音量を -25% 下げる"
+  },
+  "cmdToggleMute": {
+    "message": "現在のタブのミュートを切り替え"
+  },
+  "appSubtitle": {
+    "message": "タブ音量ブースター"
+  },
+  "statusNormal": {
+    "message": "通常"
+  },
+  "statusActive": {
+    "message": "増幅中"
+  },
+  "statusMuted": {
+    "message": "ミュート"
+  },
+  "loadingTab": {
+    "message": "読み込み中..."
+  },
+  "noActiveTab": {
+    "message": "アクティブなタブが見つかりません"
+  },
+  "untitledTab": {
+    "message": "無題のタブ"
+  },
+  "restrictedNotice": {
+    "message": "ブラウザのシステムページは音量を増幅できません。YouTube などのウェブサイトタブに切り替えてください。"
+  },
+  "volumeLabel": {
+    "message": "音量"
+  },
+  "volumeSliderAria": {
+    "message": "音量を調整"
+  },
+  "meterTitle": {
+    "message": "出力オーディオレベル"
+  },
+  "clipTitle": {
+    "message": "音割れが発生しています（リミッターをオンにしてください）"
+  },
+  "btnMute": {
+    "message": "ミュート"
+  },
+  "btnUnmute": {
+    "message": "ミュート解除"
+  },
+  "btnReset": {
+    "message": "リセット / 停止"
+  },
+  "btnResetTitle": {
+    "message": "音量を100%に戻し、このタブの音声取得を停止"
+  },
+  "bassTitle": {
+    "message": "低音ブースト (Bass Boost)"
+  },
+  "bassDesc": {
+    "message": "低音域を強調して迫力のある音に"
+  },
+  "limiterTitle": {
+    "message": "音割れ防止 (Limiter)"
+  },
+  "limiterDesc": {
+    "message": "100%以上の増幅時の歪みを抑える"
+  },
+  "tabsSectionTitle": {
+    "message": "再生中 / 増幅中のタブ"
+  },
+  "tabsEmpty": {
+    "message": "再生中または増幅中のタブはありません"
+  },
+  "tabRowSwitchTitle": {
+    "message": "クリックしてこのタブに切り替え"
+  },
+  "btnStop": {
+    "message": "停止"
+  },
+  "footerVolume": {
+    "message": "音量"
+  },
+  "footerMute": {
+    "message": "ミュート"
+  },
+  "errNoPermission": {
+    "message": "このタブの音声取得が許可されませんでした"
+  },
+  "errStartCapture": {
+    "message": "このタブの音量増幅を開始できません"
+  },
+  "errCaptureFailed": {
+    "message": "タブの音声を取得できません: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "errGeneric": {
+    "message": "エラー: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  }
+}
