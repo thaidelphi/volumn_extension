@@ -4,13 +4,42 @@ const OFFSCREEN_PATH = 'offscreen.html';
 const SESSION_KEY = 'tabStates';
 const PREF_LIMITER_KEY = 'defaultLimiter';
 
+const DEFAULT_EQ = [0, 0, 0, 0, 0];
+
 const DEFAULT_TAB_STATE = {
   volume: 100,
   muted: false,
   bassBoost: false,
+  vocalBoost: false,
+  nightMode: false,
   limiter: true,
+  mono: false,
+  balance: 0,
+  eq: [...DEFAULT_EQ],
   active: false,
 };
+
+function normalizeEq(eq) {
+  if (!Array.isArray(eq) || eq.length !== 5) {
+    return [...DEFAULT_EQ];
+  }
+  return eq.map((v) => Math.max(-12, Math.min(12, Math.round(Number(v) || 0))));
+}
+
+function mergeTabState(base, updates = {}) {
+  return {
+    ...base,
+    volume: typeof updates.volume === 'number' ? Math.max(0, Math.min(2000, Math.round(updates.volume))) : base.volume,
+    muted: typeof updates.muted === 'boolean' ? updates.muted : base.muted,
+    bassBoost: typeof updates.bassBoost === 'boolean' ? updates.bassBoost : base.bassBoost,
+    vocalBoost: typeof updates.vocalBoost === 'boolean' ? updates.vocalBoost : base.vocalBoost,
+    nightMode: typeof updates.nightMode === 'boolean' ? updates.nightMode : base.nightMode,
+    limiter: typeof updates.limiter === 'boolean' ? updates.limiter : base.limiter,
+    mono: typeof updates.mono === 'boolean' ? updates.mono : base.mono,
+    balance: typeof updates.balance === 'number' ? Math.max(-100, Math.min(100, Math.round(updates.balance))) : base.balance,
+    eq: Array.isArray(updates.eq) ? normalizeEq(updates.eq) : normalizeEq(base.eq),
+  };
+}
 
 let creatingOffscreen = null;
 let tabStates = new Map(); // tabId -> state
@@ -190,10 +219,7 @@ async function startAndApplyTab(tabId, streamId, updates) {
   const defaultLimiter = await getDefaultLimiter();
   const current = tabStates.get(tabId) || { ...DEFAULT_TAB_STATE, limiter: defaultLimiter };
   const next = {
-    volume: typeof updates.volume === 'number' ? Math.max(0, Math.min(2000, Math.round(updates.volume))) : current.volume,
-    muted: typeof updates.muted === 'boolean' ? updates.muted : current.muted,
-    bassBoost: typeof updates.bassBoost === 'boolean' ? updates.bassBoost : current.bassBoost,
-    limiter: typeof updates.limiter === 'boolean' ? updates.limiter : current.limiter,
+    ...mergeTabState(current, updates),
     active: true,
   };
 
@@ -208,7 +234,12 @@ async function startAndApplyTab(tabId, streamId, updates) {
     volume: next.volume,
     muted: next.muted,
     bassBoost: next.bassBoost,
+    vocalBoost: next.vocalBoost,
+    nightMode: next.nightMode,
     limiter: next.limiter,
+    mono: next.mono,
+    balance: next.balance,
+    eq: next.eq,
   });
 
   if (!res?.ok) {
@@ -228,13 +259,7 @@ async function updateTabParams(tabId, updates) {
     return { ok: false, error: 'NOT_ACTIVE' };
   }
 
-  const next = {
-    ...current,
-    volume: typeof updates.volume === 'number' ? Math.max(0, Math.min(2000, Math.round(updates.volume))) : current.volume,
-    muted: typeof updates.muted === 'boolean' ? updates.muted : current.muted,
-    bassBoost: typeof updates.bassBoost === 'boolean' ? updates.bassBoost : current.bassBoost,
-    limiter: typeof updates.limiter === 'boolean' ? updates.limiter : current.limiter,
-  };
+  const next = mergeTabState(current, updates);
 
   if (typeof updates.limiter === 'boolean') {
     await setDefaultLimiter(updates.limiter);
@@ -246,7 +271,12 @@ async function updateTabParams(tabId, updates) {
     volume: next.volume,
     muted: next.muted,
     bassBoost: next.bassBoost,
+    vocalBoost: next.vocalBoost,
+    nightMode: next.nightMode,
     limiter: next.limiter,
+    mono: next.mono,
+    balance: next.balance,
+    eq: next.eq,
   });
 
   if (!res?.ok) {

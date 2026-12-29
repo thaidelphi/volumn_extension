@@ -1,7 +1,11 @@
 'use strict';
 
+const EQ_FREQUENCIES = [60, 230, 910, 3600, 14000];
+const EQ_TYPES = ['lowshelf', 'peaking', 'peaking', 'peaking', 'highshelf'];
+const DEFAULT_EQ = [0, 0, 0, 0, 0];
+
 let audioCtx = null;
-const tabNodes = new Map(); // tabId -> { stream, source, bassFilter, gainNode, limiter, analyser, dataArray, limiterEnabled }
+const tabNodes = new Map();
 
 function ensureAudioContext() {
   if (!audioCtx || audioCtx.state === 'closed') {
@@ -19,32 +23,91 @@ async function resumeAudioContext() {
   return ctx;
 }
 
+function normalizeEq(eq) {
+  if (!Array.isArray(eq) || eq.length !== EQ_FREQUENCIES.length) {
+    return [...DEFAULT_EQ];
+  }
+  return eq.map((v) => Math.max(-12, Math.min(12, Number(v) || 0)));
+}
+
 function connectGraph(entry) {
-  const { source, bassFilter, gainNode, limiter, analyser, limiterEnabled } = entry;
+  const {
+    source,
+    bassFilter,
+    vocalFilter,
+    eqFilters,
+    gainNode,
+    nightCompressor,
+    nightMakeup,
+    monoNode,
+    panner,
+    limiter,
+    analyser,
+    nightMode,
+    mono,
+    limiterEnabled,
+  } = entry;
   const ctx = ensureAudioContext();
 
-  try { source.disconnect(); } catch (_) {}
-  try { bassFilter.disconnect(); } catch (_) {}
-  try { gainNode.disconnect(); } catch (_) {}
-  try { limiter.disconnect(); } catch (_) {}
-  try { analyser.disconnect(); } catch (_) {}
-
-  source.connect(bassFilter);
-  bassFilter.connect(gainNode);
-
-  if (limiterEnabled) {
-    gainNode.connect(limiter);
-    limiter.connect(analyser);
-  } else {
-    gainNode.connect(analyser);
+  const allNodes = [
+    source,
+    bassFilter,
+    vocalFilter,
+    ...eqFilters,
+    gainNode,
+    nightCompressor,
+    nightMakeup,
+    monoNode,
+    panner,
+    limiter,
+    analyser,
+  ];
+  for (const node of allNodes) {
+    try { node.disconnect(); } catch (_) {}
   }
 
+  let current = source;
+  current.connect(bassFilter);
+  current = bassFilter;
+
+  current.connect(vocalFilter);
+  current = vocalFilter;
+
+  for (const eq of eqFilters) {
+    current.connect(eq);
+    current = eq;
+  }
+
+  current.connect(gainNode);
+  current = gainNode;
+
+  if (nightMode) {
+    current.connect(nightCompressor);
+    nightCompressor.connect(nightMakeup);
+    current = nightMakeup;
+  }
+
+  if (mono) {
+    current.connect(monoNode);
+    current = monoNode;
+  }
+
+  current.connect(panner);
+  current = panner;
+
+  if (limiterEnabled) {
+    current.connect(limiter);
+    current = limiter;
+  }
+
+  current.connect(analyser);
   analyser.connect(ctx.destination);
 }
 
 function applyParams(entry, params) {
   const ctx = ensureAudioContext();
   const now = ctx.currentTime;
+  let needsReconnect = false;
 
   if (typeof params.volume === 'number' || typeof params.muted === 'boolean') {
     const muted = Boolean(params.muted);
@@ -54,21 +117,61 @@ function applyParams(entry, params) {
   }
 
   if (typeof params.bassBoost === 'boolean') {
-    const targetBass = params.bassBoost ? 9 : 0;
-    entry.bassFilter.gain.setTargetAtTime(targetBass, now, 0.02);
+    entry.bassFilter.gain.setTargetAtTime(params.bassBoost ? 9 : 0, now, 0.02);
+  }
+
+  if (typeof params.vocalBoost === 'boolean') {
+    entry.vocalFilter.gain.setTargetAtTime(params.vocalBoost ? 7 : 0, now, 0.02);
+  }
+
+  if (Array.isArray(params.eq)) {
+    const gains = normalizeEq(params.eq);
+    gains.forEach((g, idx) => {
+      entry.eqFilters[idx].gain.setTargetAtTime(g, now, 0.02);
+    });
+  }
+
+  if (typeof params.balance === 'number') {
+    const pan = Math.max(-1, Math.min(1, params.balance / 100));
+    entry.panner.pan.setTargetAtTime(pan, now, 0.015);
+  }
+
+  if (typeof params.nightMode === 'boolean' && params.nightMode !== entry.nightMode) {
+    entry.nightMode = params.nightMode;
+    needsReconnect = true;
+  }
+
+  if (typeof params.mono === 'boolean' && params.mono !== entry.mono) {
+    entry.mono = params.mono;
+    needsReconnect = true;
   }
 
   if (typeof params.limiter === 'boolean' && params.limiter !== entry.limiterEnabled) {
     entry.limiterEnabled = params.limiter;
+    needsReconnect = true;
+  }
+
+  if (needsReconnect) {
     connectGraph(entry);
   }
 }
 
-async function startCapture({ tabId, streamId, volume = 100, muted = false, bassBoost = false, limiter = true }) {
-  // If already captured, just update parameters.
+async function startCapture({
+  tabId,
+  streamId,
+  volume = 100,
+  muted = false,
+  bassBoost = false,
+  vocalBoost = false,
+  nightMode = false,
+  limiter = true,
+  mono = false,
+  balance = 0,
+  eq = DEFAULT_EQ,
+}) {
   if (tabNodes.has(tabId)) {
     const existing = tabNodes.get(tabId);
-    applyParams(existing, { volume, muted, bassBoost, limiter });
+    applyParams(existing, { volume, muted, bassBoost, vocalBoost, nightMode, limiter, mono, balance, eq });
     return { ok: true, alreadyActive: true };
   }
 
@@ -83,7 +186,6 @@ async function startCapture({ tabId, streamId, volume = 100, muted = false, bass
   });
 
   const ctx = await resumeAudioContext();
-
   const source = ctx.createMediaStreamSource(stream);
 
   const bassFilter = ctx.createBiquadFilter();
@@ -91,8 +193,46 @@ async function startCapture({ tabId, streamId, volume = 100, muted = false, bass
   bassFilter.frequency.value = 120;
   bassFilter.gain.value = bassBoost ? 9 : 0;
 
+  const vocalFilter = ctx.createBiquadFilter();
+  vocalFilter.type = 'peaking';
+  vocalFilter.frequency.value = 2400;
+  vocalFilter.Q.value = 1.1;
+  vocalFilter.gain.value = vocalBoost ? 7 : 0;
+
+  const normalizedEq = normalizeEq(eq);
+  const eqFilters = EQ_FREQUENCIES.map((freq, idx) => {
+    const f = ctx.createBiquadFilter();
+    f.type = EQ_TYPES[idx];
+    f.frequency.value = freq;
+    if (EQ_TYPES[idx] === 'peaking') {
+      f.Q.value = 1.0;
+    }
+    f.gain.value = normalizedEq[idx];
+    return f;
+  });
+
   const gainNode = ctx.createGain();
   gainNode.gain.value = muted ? 0 : Math.max(0, Math.min(2000, volume)) / 100;
+
+  // Night mode dynamic range compressor: brings quiet dialogue up and tames loud peaks.
+  const nightCompressor = ctx.createDynamicsCompressor();
+  nightCompressor.threshold.value = -28;
+  nightCompressor.knee.value = 18;
+  nightCompressor.ratio.value = 10;
+  nightCompressor.attack.value = 0.005;
+  nightCompressor.release.value = 0.25;
+
+  const nightMakeup = ctx.createGain();
+  nightMakeup.gain.value = 1.45;
+
+  // Mono downmix node using speaker channel interpretation.
+  const monoNode = ctx.createGain();
+  monoNode.channelCount = 1;
+  monoNode.channelCountMode = 'explicit';
+  monoNode.channelInterpretation = 'speakers';
+
+  const panner = ctx.createStereoPanner();
+  panner.pan.value = Math.max(-1, Math.min(1, Number(balance) / 100 || 0));
 
   const limiterNode = ctx.createDynamicsCompressor();
   limiterNode.threshold.value = -1.5;
@@ -110,19 +250,25 @@ async function startCapture({ tabId, streamId, volume = 100, muted = false, bass
     stream,
     source,
     bassFilter,
+    vocalFilter,
+    eqFilters,
     gainNode,
+    nightCompressor,
+    nightMakeup,
+    monoNode,
+    panner,
     limiter: limiterNode,
     analyser,
     dataArray,
+    nightMode: Boolean(nightMode),
+    mono: Boolean(mono),
     limiterEnabled: Boolean(limiter),
   };
 
   connectGraph(entry);
   tabNodes.set(tabId, entry);
 
-  // Clean up if Chrome terminates the tab capture track externally.
-  const audioTracks = stream.getAudioTracks();
-  for (const track of audioTracks) {
+  for (const track of stream.getAudioTracks()) {
     track.addEventListener('ended', () => {
       if (tabNodes.get(tabId) === entry) {
         stopCapture(tabId);
@@ -146,11 +292,22 @@ function stopCapture(tabId) {
 
   tabNodes.delete(tabId);
 
-  try { entry.source.disconnect(); } catch (_) {}
-  try { entry.bassFilter.disconnect(); } catch (_) {}
-  try { entry.gainNode.disconnect(); } catch (_) {}
-  try { entry.limiter.disconnect(); } catch (_) {}
-  try { entry.analyser.disconnect(); } catch (_) {}
+  const allNodes = [
+    entry.source,
+    entry.bassFilter,
+    entry.vocalFilter,
+    ...entry.eqFilters,
+    entry.gainNode,
+    entry.nightCompressor,
+    entry.nightMakeup,
+    entry.monoNode,
+    entry.panner,
+    entry.limiter,
+    entry.analyser,
+  ];
+  for (const node of allNodes) {
+    try { node.disconnect(); } catch (_) {}
+  }
 
   for (const track of entry.stream.getTracks()) {
     try { track.stop(); } catch (_) {}
@@ -176,7 +333,6 @@ function getLevel(tabId) {
   }
 
   const rms = Math.sqrt(sumSquares / entry.dataArray.length);
-  // Scale RMS slightly for a responsive visual bar (0..1)
   const level = Math.min(1, rms * 2.2);
   return {
     ok: true,

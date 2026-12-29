@@ -1,117 +1,189 @@
 {
-  "extName": {
-    "message": "Volume Booster"
-  },
-  "extDescription": {
-    "message": "Boost website audio up to 2000% per tab with Bass Boost and Limiter."
-  },
-  "cmdVolumeUp": {
-    "message": "Increase current tab volume by +25%"
-  },
-  "cmdVolumeDown": {
-    "message": "Decrease current tab volume by -25%"
-  },
-  "cmdToggleMute": {
-    "message": "Toggle mute for current tab"
-  },
-  "appSubtitle": {
-    "message": "Tab Audio Amplifier"
-  },
-  "statusNormal": {
-    "message": "Normal"
-  },
-  "statusActive": {
-    "message": "Boosting"
-  },
-  "statusMuted": {
-    "message": "Muted"
-  },
-  "loadingTab": {
-    "message": "Loading..."
-  },
-  "noActiveTab": {
-    "message": "No active tab found"
-  },
-  "untitledTab": {
-    "message": "Untitled tab"
-  },
-  "restrictedNotice": {
-    "message": "Browser system pages cannot be boosted. Please switch to a website tab such as YouTube or a video player."
-  },
-  "volumeLabel": {
-    "message": "Volume"
-  },
-  "volumeSliderAria": {
-    "message": "Adjust volume level"
-  },
-  "meterTitle": {
-    "message": "Output audio level"
-  },
-  "clipTitle": {
-    "message": "Audio signal is clipping (enable Limiter to prevent distortion)"
-  },
-  "btnMute": {
-    "message": "Mute"
-  },
-  "btnUnmute": {
-    "message": "Unmute"
-  },
-  "btnReset": {
-    "message": "Reset / Stop"
-  },
-  "btnResetTitle": {
-    "message": "Reset volume to 100% and stop capturing this tab"
-  },
-  "bassTitle": {
-    "message": "Bass Boost"
-  },
-  "bassDesc": {
-    "message": "Enhance low frequencies for deeper sound"
-  },
-  "limiterTitle": {
-    "message": "Limiter (Anti-clipping)"
-  },
-  "limiterDesc": {
-    "message": "Reduce distortion when boosting above 100%"
-  },
-  "tabsSectionTitle": {
-    "message": "Audible / Boosted Tabs"
-  },
-  "tabsEmpty": {
-    "message": "No tabs are currently playing or boosted"
-  },
-  "tabRowSwitchTitle": {
-    "message": "Click to switch to this tab"
-  },
-  "btnStop": {
-    "message": "Stop"
-  },
-  "footerVolume": {
-    "message": "Volume"
-  },
-  "footerMute": {
-    "message": "Mute"
-  },
-  "errNoPermission": {
-    "message": "Permission to capture audio from this tab was not granted"
-  },
-  "errStartCapture": {
-    "message": "Unable to start audio boost for this tab"
-  },
-  "errCaptureFailed": {
-    "message": "Could not capture tab audio: $ERROR$",
-    "placeholders": {
-      "error": {
-        "content": "$1"
-      }
-    }
-  },
-  "errGeneric": {
-    "message": "Error: $ERROR$",
-    "placeholders": {
-      "error": {
-        "content": "$1"
-      }
-    }
-  }
+    "extName":  {
+                    "message":  "Volume Booster"
+                },
+    "extDescription":  {
+                           "message":  "Boost website audio up to 2000% per tab with Bass Boost and Limiter."
+                       },
+    "cmdVolumeUp":  {
+                        "message":  "Increase current tab volume by +25%"
+                    },
+    "cmdVolumeDown":  {
+                          "message":  "Decrease current tab volume by -25%"
+                      },
+    "cmdToggleMute":  {
+                          "message":  "Toggle mute for current tab"
+                      },
+    "appSubtitle":  {
+                        "message":  "Tab Audio Amplifier"
+                    },
+    "statusNormal":  {
+                         "message":  "Normal"
+                     },
+    "statusActive":  {
+                         "message":  "Boosting"
+                     },
+    "statusMuted":  {
+                        "message":  "Muted"
+                    },
+    "loadingTab":  {
+                       "message":  "Loading..."
+                   },
+    "noActiveTab":  {
+                        "message":  "No active tab found"
+                    },
+    "untitledTab":  {
+                        "message":  "Untitled tab"
+                    },
+    "restrictedNotice":  {
+                             "message":  "Browser system pages cannot be boosted. Please switch to a website tab such as YouTube or a video player."
+                         },
+    "volumeLabel":  {
+                        "message":  "Volume"
+                    },
+    "volumeSliderAria":  {
+                             "message":  "Adjust volume level"
+                         },
+    "meterTitle":  {
+                       "message":  "Output audio level"
+                   },
+    "clipTitle":  {
+                      "message":  "Audio signal is clipping (enable Limiter to prevent distortion)"
+                  },
+    "btnMute":  {
+                    "message":  "Mute"
+                },
+    "btnUnmute":  {
+                      "message":  "Unmute"
+                  },
+    "btnReset":  {
+                     "message":  "Reset / Stop"
+                 },
+    "btnResetTitle":  {
+                          "message":  "Reset volume to 100% and stop capturing this tab"
+                      },
+    "bassTitle":  {
+                      "message":  "Bass Boost"
+                  },
+    "bassDesc":  {
+                     "message":  "Enhance low frequencies for deeper sound"
+                 },
+    "limiterTitle":  {
+                         "message":  "Limiter (Anti-clipping)"
+                     },
+    "limiterDesc":  {
+                        "message":  "Reduce distortion when boosting above 100%"
+                    },
+    "tabsSectionTitle":  {
+                             "message":  "Audible / Boosted Tabs"
+                         },
+    "tabsEmpty":  {
+                      "message":  "No tabs are currently playing or boosted"
+                  },
+    "tabRowSwitchTitle":  {
+                              "message":  "Click to switch to this tab"
+                          },
+    "btnStop":  {
+                    "message":  "Stop"
+                },
+    "footerVolume":  {
+                         "message":  "Volume"
+                     },
+    "footerMute":  {
+                       "message":  "Mute"
+                   },
+    "errNoPermission":  {
+                            "message":  "Permission to capture audio from this tab was not granted"
+                        },
+    "errStartCapture":  {
+                            "message":  "Unable to start audio boost for this tab"
+                        },
+    "errCaptureFailed":  {
+                             "message":  "Could not capture tab audio: $ERROR$",
+                             "placeholders":  {
+                                                  "error":  {
+                                                                "content":  "$1"
+                                                            }
+                                              }
+                         },
+    "errGeneric":  {
+                       "message":  "Error: $ERROR$",
+                       "placeholders":  {
+                                            "error":  {
+                                                          "content":  "$1"
+                                                      }
+                                        }
+                   },
+    "balanceCenter":  {
+                          "message":  "Center"
+                      },
+    "balanceLeft":  {
+                        "message":  "L"
+                    },
+    "balanceReset":  {
+                         "message":  "Center"
+                     },
+    "balanceRight":  {
+                         "message":  "R"
+                     },
+    "balanceTitle":  {
+                         "message":  "Balance (L / R)"
+                     },
+    "channelMono":  {
+                        "message":  "Mono"
+                    },
+    "channelStereo":  {
+                          "message":  "Stereo"
+                      },
+    "channelTitle":  {
+                         "message":  "Audio Channel"
+                     },
+    "eqPresetBass":  {
+                         "message":  "Bass"
+                     },
+    "eqPresetFlat":  {
+                         "message":  "Flat"
+                     },
+    "eqPresetMovie":  {
+                          "message":  "Movie"
+                      },
+    "eqPresetMusic":  {
+                          "message":  "Music"
+                      },
+    "eqPresetNight":  {
+                          "message":  "Night"
+                      },
+    "eqPresetVoice":  {
+                          "message":  "Voice"
+                      },
+    "eqReset":  {
+                    "message":  "Flat"
+                },
+    "eqTitle":  {
+                    "message":  "5-Band Equalizer"
+                },
+    "langAuto":  {
+                     "message":  "Auto"
+                 },
+    "langSelectTitle":  {
+                            "message":  "Interface language"
+                        },
+    "nightDesc":  {
+                      "message":  "Lift quiet dialogue and tame loud spikes"
+                  },
+    "nightTitle":  {
+                       "message":  "Night Mode"
+                   },
+    "tabEq":  {
+                  "message":  "EQ \u0026 Audio"
+              },
+    "tabMain":  {
+                    "message":  "Main"
+                },
+    "vocalDesc":  {
+                      "message":  "Boost speech clarity around 2.4 kHz"
+                  },
+    "vocalTitle":  {
+                       "message":  "Vocal Boost"
+                   }
 }

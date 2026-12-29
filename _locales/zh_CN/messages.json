@@ -1,117 +1,189 @@
 {
-  "extName": {
-    "message": "Volume Booster — 网页音量增强器"
-  },
-  "extDescription": {
-    "message": "按标签页将网页音量提升至最高 2000%，支持低音增强与防破音限制器。"
-  },
-  "cmdVolumeUp": {
-    "message": "将当前标签页音量提高 +25%"
-  },
-  "cmdVolumeDown": {
-    "message": "将当前标签页音量降低 -25%"
-  },
-  "cmdToggleMute": {
-    "message": "切换当前标签页静音"
-  },
-  "appSubtitle": {
-    "message": "网页音量增强器"
-  },
-  "statusNormal": {
-    "message": "正常"
-  },
-  "statusActive": {
-    "message": "增强中"
-  },
-  "statusMuted": {
-    "message": "已静音"
-  },
-  "loadingTab": {
-    "message": "加载中..."
-  },
-  "noActiveTab": {
-    "message": "未找到当前标签页"
-  },
-  "untitledTab": {
-    "message": "无标题标签页"
-  },
-  "restrictedNotice": {
-    "message": "浏览器系统页面无法增强音量，请切换到 YouTube 或其他视频网站标签页。"
-  },
-  "volumeLabel": {
-    "message": "音量"
-  },
-  "volumeSliderAria": {
-    "message": "调节音量"
-  },
-  "meterTitle": {
-    "message": "输出音量电平"
-  },
-  "clipTitle": {
-    "message": "音频信号已削波（建议开启防破音限制器）"
-  },
-  "btnMute": {
-    "message": "静音"
-  },
-  "btnUnmute": {
-    "message": "取消静音"
-  },
-  "btnReset": {
-    "message": "重置 / 停止"
-  },
-  "btnResetTitle": {
-    "message": "恢复 100% 音量并停止捕获此标签页"
-  },
-  "bassTitle": {
-    "message": "低音增强 (Bass Boost)"
-  },
-  "bassDesc": {
-    "message": "增强低频，使声音更浑厚"
-  },
-  "limiterTitle": {
-    "message": "防破音 (Limiter)"
-  },
-  "limiterDesc": {
-    "message": "超过 100% 时降低失真与破音"
-  },
-  "tabsSectionTitle": {
-    "message": "正在播放 / 增强的标签页"
-  },
-  "tabsEmpty": {
-    "message": "暂无正在播放或增强的标签页"
-  },
-  "tabRowSwitchTitle": {
-    "message": "点击切换到此标签页"
-  },
-  "btnStop": {
-    "message": "停止"
-  },
-  "footerVolume": {
-    "message": "音量"
-  },
-  "footerMute": {
-    "message": "静音"
-  },
-  "errNoPermission": {
-    "message": "未获得捕获此标签页音频的权限"
-  },
-  "errStartCapture": {
-    "message": "无法为此标签页启动音量增强"
-  },
-  "errCaptureFailed": {
-    "message": "无法捕获标签页音频：$ERROR$",
-    "placeholders": {
-      "error": {
-        "content": "$1"
-      }
-    }
-  },
-  "errGeneric": {
-    "message": "错误：$ERROR$",
-    "placeholders": {
-      "error": {
-        "content": "$1"
-      }
-    }
-  }
+    "extName":  {
+                    "message":  "Volume Booster — 网页音量增强器"
+                },
+    "extDescription":  {
+                           "message":  "按标签页将网页音量提升至最高 2000%，支持低音增强与防破音限制器。"
+                       },
+    "cmdVolumeUp":  {
+                        "message":  "将当前标签页音量提高 +25%"
+                    },
+    "cmdVolumeDown":  {
+                          "message":  "将当前标签页音量降低 -25%"
+                      },
+    "cmdToggleMute":  {
+                          "message":  "切换当前标签页静音"
+                      },
+    "appSubtitle":  {
+                        "message":  "网页音量增强器"
+                    },
+    "statusNormal":  {
+                         "message":  "正常"
+                     },
+    "statusActive":  {
+                         "message":  "增强中"
+                     },
+    "statusMuted":  {
+                        "message":  "已静音"
+                    },
+    "loadingTab":  {
+                       "message":  "加载中..."
+                   },
+    "noActiveTab":  {
+                        "message":  "未找到当前标签页"
+                    },
+    "untitledTab":  {
+                        "message":  "无标题标签页"
+                    },
+    "restrictedNotice":  {
+                             "message":  "浏览器系统页面无法增强音量，请切换到 YouTube 或其他视频网站标签页。"
+                         },
+    "volumeLabel":  {
+                        "message":  "音量"
+                    },
+    "volumeSliderAria":  {
+                             "message":  "调节音量"
+                         },
+    "meterTitle":  {
+                       "message":  "输出音量电平"
+                   },
+    "clipTitle":  {
+                      "message":  "音频信号已削波（建议开启防破音限制器）"
+                  },
+    "btnMute":  {
+                    "message":  "静音"
+                },
+    "btnUnmute":  {
+                      "message":  "取消静音"
+                  },
+    "btnReset":  {
+                     "message":  "重置 / 停止"
+                 },
+    "btnResetTitle":  {
+                          "message":  "恢复 100% 音量并停止捕获此标签页"
+                      },
+    "bassTitle":  {
+                      "message":  "低音增强 (Bass Boost)"
+                  },
+    "bassDesc":  {
+                     "message":  "增强低频，使声音更浑厚"
+                 },
+    "limiterTitle":  {
+                         "message":  "防破音 (Limiter)"
+                     },
+    "limiterDesc":  {
+                        "message":  "超过 100% 时降低失真与破音"
+                    },
+    "tabsSectionTitle":  {
+                             "message":  "正在播放 / 增强的标签页"
+                         },
+    "tabsEmpty":  {
+                      "message":  "暂无正在播放或增强的标签页"
+                  },
+    "tabRowSwitchTitle":  {
+                              "message":  "点击切换到此标签页"
+                          },
+    "btnStop":  {
+                    "message":  "停止"
+                },
+    "footerVolume":  {
+                         "message":  "音量"
+                     },
+    "footerMute":  {
+                       "message":  "静音"
+                   },
+    "errNoPermission":  {
+                            "message":  "未获得捕获此标签页音频的权限"
+                        },
+    "errStartCapture":  {
+                            "message":  "无法为此标签页启动音量增强"
+                        },
+    "errCaptureFailed":  {
+                             "message":  "无法捕获标签页音频：$ERROR$",
+                             "placeholders":  {
+                                                  "error":  {
+                                                                "content":  "$1"
+                                                            }
+                                              }
+                         },
+    "errGeneric":  {
+                       "message":  "错误：$ERROR$",
+                       "placeholders":  {
+                                            "error":  {
+                                                          "content":  "$1"
+                                                      }
+                                        }
+                   },
+    "balanceCenter":  {
+                          "message":  "居中"
+                      },
+    "balanceLeft":  {
+                        "message":  "左"
+                    },
+    "balanceReset":  {
+                         "message":  "居中"
+                     },
+    "balanceRight":  {
+                         "message":  "右"
+                     },
+    "balanceTitle":  {
+                         "message":  "声道平衡 (左 / 右)"
+                     },
+    "channelMono":  {
+                        "message":  "单声道"
+                    },
+    "channelStereo":  {
+                          "message":  "立体声"
+                      },
+    "channelTitle":  {
+                         "message":  "音频声道"
+                     },
+    "eqPresetBass":  {
+                         "message":  "重低音"
+                     },
+    "eqPresetFlat":  {
+                         "message":  "平坦"
+                     },
+    "eqPresetMovie":  {
+                          "message":  "电影"
+                      },
+    "eqPresetMusic":  {
+                          "message":  "音乐"
+                      },
+    "eqPresetNight":  {
+                          "message":  "夜间"
+                      },
+    "eqPresetVoice":  {
+                          "message":  "人声"
+                      },
+    "eqReset":  {
+                    "message":  "平坦"
+                },
+    "eqTitle":  {
+                    "message":  "5 段均衡器"
+                },
+    "langAuto":  {
+                     "message":  "自动"
+                 },
+    "langSelectTitle":  {
+                            "message":  "界面语言"
+                        },
+    "nightDesc":  {
+                      "message":  "提升轻声对白并抑制突然巨响"
+                  },
+    "nightTitle":  {
+                       "message":  "夜间模式 (Night Mode)"
+                   },
+    "tabEq":  {
+                  "message":  "均衡与音频"
+              },
+    "tabMain":  {
+                    "message":  "主控"
+                },
+    "vocalDesc":  {
+                      "message":  "增强 2.4 kHz 频段，让人声更清晰"
+                  },
+    "vocalTitle":  {
+                       "message":  "人声增强 (Vocal Boost)"
+                   }
 }

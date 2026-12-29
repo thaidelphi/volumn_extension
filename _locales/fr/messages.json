@@ -1,117 +1,189 @@
 {
-  "extName": {
-    "message": "Volume Booster"
-  },
-  "extDescription": {
-    "message": "Amplifiez le son des sites web jusqu'à 2000% par onglet avec amplification des basses et limiteur."
-  },
-  "cmdVolumeUp": {
-    "message": "Augmenter le volume de l'onglet actif de +25%"
-  },
-  "cmdVolumeDown": {
-    "message": "Diminuer le volume de l'onglet actif de -25%"
-  },
-  "cmdToggleMute": {
-    "message": "Couper ou rétablir le son de l'onglet actif"
-  },
-  "appSubtitle": {
-    "message": "Amplificateur audio web"
-  },
-  "statusNormal": {
-    "message": "Normal"
-  },
-  "statusActive": {
-    "message": "Actif"
-  },
-  "statusMuted": {
-    "message": "Muet"
-  },
-  "loadingTab": {
-    "message": "Chargement..."
-  },
-  "noActiveTab": {
-    "message": "Aucun onglet actif trouvé"
-  },
-  "untitledTab": {
-    "message": "Onglet sans titre"
-  },
-  "restrictedNotice": {
-    "message": "Les pages système du navigateur ne peuvent pas être amplifiées. Veuillez ouvrir un site web comme YouTube."
-  },
-  "volumeLabel": {
-    "message": "Volume"
-  },
-  "volumeSliderAria": {
-    "message": "Régler le niveau du volume"
-  },
-  "meterTitle": {
-    "message": "Niveau audio de sortie"
-  },
-  "clipTitle": {
-    "message": "Saturation audio (activez le limiteur pour éviter la distorsion)"
-  },
-  "btnMute": {
-    "message": "Muet"
-  },
-  "btnUnmute": {
-    "message": "Activer"
-  },
-  "btnReset": {
-    "message": "Réinitialiser"
-  },
-  "btnResetTitle": {
-    "message": "Réinitialiser à 100% et arrêter la capture de cet onglet"
-  },
-  "bassTitle": {
-    "message": "Amplification des basses"
-  },
-  "bassDesc": {
-    "message": "Renforce les basses fréquences pour un son plus profond"
-  },
-  "limiterTitle": {
-    "message": "Limiteur (Anti-saturation)"
-  },
-  "limiterDesc": {
-    "message": "Réduit la distorsion au-delà de 100%"
-  },
-  "tabsSectionTitle": {
-    "message": "Onglets audio / amplifiés"
-  },
-  "tabsEmpty": {
-    "message": "Aucun onglet ne diffuse ou n'amplifie de l'audio"
-  },
-  "tabRowSwitchTitle": {
-    "message": "Cliquer pour passer à cet onglet"
-  },
-  "btnStop": {
-    "message": "Arrêter"
-  },
-  "footerVolume": {
-    "message": "Volume"
-  },
-  "footerMute": {
-    "message": "Muet"
-  },
-  "errNoPermission": {
-    "message": "Autorisation refusée pour capturer l'audio de cet onglet"
-  },
-  "errStartCapture": {
-    "message": "Impossible de démarrer l'amplification de cet onglet"
-  },
-  "errCaptureFailed": {
-    "message": "Impossible de capturer l'audio : $ERROR$",
-    "placeholders": {
-      "error": {
-        "content": "$1"
-      }
-    }
-  },
-  "errGeneric": {
-    "message": "Erreur : $ERROR$",
-    "placeholders": {
-      "error": {
-        "content": "$1"
-      }
-    }
-  }
+    "extName":  {
+                    "message":  "Volume Booster"
+                },
+    "extDescription":  {
+                           "message":  "Amplifiez le son des sites web jusqu\u0027à 2000% par onglet avec amplification des basses et limiteur."
+                       },
+    "cmdVolumeUp":  {
+                        "message":  "Augmenter le volume de l\u0027onglet actif de +25%"
+                    },
+    "cmdVolumeDown":  {
+                          "message":  "Diminuer le volume de l\u0027onglet actif de -25%"
+                      },
+    "cmdToggleMute":  {
+                          "message":  "Couper ou rétablir le son de l\u0027onglet actif"
+                      },
+    "appSubtitle":  {
+                        "message":  "Amplificateur audio web"
+                    },
+    "statusNormal":  {
+                         "message":  "Normal"
+                     },
+    "statusActive":  {
+                         "message":  "Actif"
+                     },
+    "statusMuted":  {
+                        "message":  "Muet"
+                    },
+    "loadingTab":  {
+                       "message":  "Chargement..."
+                   },
+    "noActiveTab":  {
+                        "message":  "Aucun onglet actif trouvé"
+                    },
+    "untitledTab":  {
+                        "message":  "Onglet sans titre"
+                    },
+    "restrictedNotice":  {
+                             "message":  "Les pages système du navigateur ne peuvent pas être amplifiées. Veuillez ouvrir un site web comme YouTube."
+                         },
+    "volumeLabel":  {
+                        "message":  "Volume"
+                    },
+    "volumeSliderAria":  {
+                             "message":  "Régler le niveau du volume"
+                         },
+    "meterTitle":  {
+                       "message":  "Niveau audio de sortie"
+                   },
+    "clipTitle":  {
+                      "message":  "Saturation audio (activez le limiteur pour éviter la distorsion)"
+                  },
+    "btnMute":  {
+                    "message":  "Muet"
+                },
+    "btnUnmute":  {
+                      "message":  "Activer"
+                  },
+    "btnReset":  {
+                     "message":  "Réinitialiser"
+                 },
+    "btnResetTitle":  {
+                          "message":  "Réinitialiser à 100% et arrêter la capture de cet onglet"
+                      },
+    "bassTitle":  {
+                      "message":  "Amplification des basses"
+                  },
+    "bassDesc":  {
+                     "message":  "Renforce les basses fréquences pour un son plus profond"
+                 },
+    "limiterTitle":  {
+                         "message":  "Limiteur (Anti-saturation)"
+                     },
+    "limiterDesc":  {
+                        "message":  "Réduit la distorsion au-delà de 100%"
+                    },
+    "tabsSectionTitle":  {
+                             "message":  "Onglets audio / amplifiés"
+                         },
+    "tabsEmpty":  {
+                      "message":  "Aucun onglet ne diffuse ou n\u0027amplifie de l\u0027audio"
+                  },
+    "tabRowSwitchTitle":  {
+                              "message":  "Cliquer pour passer à cet onglet"
+                          },
+    "btnStop":  {
+                    "message":  "Arrêter"
+                },
+    "footerVolume":  {
+                         "message":  "Volume"
+                     },
+    "footerMute":  {
+                       "message":  "Muet"
+                   },
+    "errNoPermission":  {
+                            "message":  "Autorisation refusée pour capturer l\u0027audio de cet onglet"
+                        },
+    "errStartCapture":  {
+                            "message":  "Impossible de démarrer l\u0027amplification de cet onglet"
+                        },
+    "errCaptureFailed":  {
+                             "message":  "Impossible de capturer l\u0027audio : $ERROR$",
+                             "placeholders":  {
+                                                  "error":  {
+                                                                "content":  "$1"
+                                                            }
+                                              }
+                         },
+    "errGeneric":  {
+                       "message":  "Erreur : $ERROR$",
+                       "placeholders":  {
+                                            "error":  {
+                                                          "content":  "$1"
+                                                      }
+                                        }
+                   },
+    "balanceCenter":  {
+                          "message":  "Centre"
+                      },
+    "balanceLeft":  {
+                        "message":  "G"
+                    },
+    "balanceReset":  {
+                         "message":  "Centre"
+                     },
+    "balanceRight":  {
+                         "message":  "D"
+                     },
+    "balanceTitle":  {
+                         "message":  "Balance (G / D)"
+                     },
+    "channelMono":  {
+                        "message":  "Mono"
+                    },
+    "channelStereo":  {
+                          "message":  "Stéréo"
+                      },
+    "channelTitle":  {
+                         "message":  "Canal audio"
+                     },
+    "eqPresetBass":  {
+                         "message":  "Basses"
+                     },
+    "eqPresetFlat":  {
+                         "message":  "Plat"
+                     },
+    "eqPresetMovie":  {
+                          "message":  "Cinéma"
+                      },
+    "eqPresetMusic":  {
+                          "message":  "Musique"
+                      },
+    "eqPresetNight":  {
+                          "message":  "Nuit"
+                      },
+    "eqPresetVoice":  {
+                          "message":  "Voix"
+                      },
+    "eqReset":  {
+                    "message":  "Plat"
+                },
+    "eqTitle":  {
+                    "message":  "Égaliseur 5 bandes"
+                },
+    "langAuto":  {
+                     "message":  "Auto"
+                 },
+    "langSelectTitle":  {
+                            "message":  "Langue de l\u0027interface"
+                        },
+    "nightDesc":  {
+                      "message":  "Rehausse les dialogues faibles et atténue les pics"
+                  },
+    "nightTitle":  {
+                       "message":  "Mode nuit"
+                   },
+    "tabEq":  {
+                  "message":  "EQ \u0026 audio"
+              },
+    "tabMain":  {
+                    "message":  "Principal"
+                },
+    "vocalDesc":  {
+                      "message":  "Améliore la clarté des voix autour de 2,4 kHz"
+                  },
+    "vocalTitle":  {
+                       "message":  "Boost vocal"
+                   }
 }

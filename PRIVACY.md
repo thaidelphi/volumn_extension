@@ -11,8 +11,8 @@ Volume Booster ("the Extension") is committed to protecting your privacy.
 
 ## Local Browser Storage
 The Extension stores only minimal functional data inside your browser:
-- **Session storage (`chrome.storage.session`):** Temporary per-tab volume level, mute, Bass Boost, and Limiter states while the browser session is active. Automatically cleared when tabs or the browser close.
-- **Local storage (`chrome.storage.local`):** Your preferred default toggle for the Limiter (`defaultLimiter`).
+- **Session storage (`chrome.storage.session`):** Temporary per-tab volume level, mute, Bass Boost, Vocal Boost, Night Mode, EQ, Mono, Balance, and Limiter states while the browser session is active. Automatically cleared when tabs or the browser close.
+- **Local storage (`chrome.storage.local`):** Your preferred default toggle for the Limiter (`defaultLimiter`) and optional interface language override (`uiLocale`).
 
 ## Permissions Used
 - **`tabCapture` & `activeTab`:** Capture the active tab's audio stream only after user action to amplify volume and apply audio filters.

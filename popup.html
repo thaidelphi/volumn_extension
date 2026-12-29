@@ -16,7 +16,20 @@
           <span class="subtitle" data-i18n="appSubtitle">Tab Audio Amplifier</span>
         </div>
       </div>
-      <span id="statusBadge" class="status-badge" data-i18n="statusNormal">Normal</span>
+      <div class="header-right">
+        <select id="langSelect" class="lang-select" data-i18n-title="langSelectTitle" title="Interface language" aria-label="Interface language">
+          <option value="auto" data-i18n="langAuto">Auto</option>
+          <option value="en">EN</option>
+          <option value="th">ไทย</option>
+          <option value="zh_CN">中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="es">ES</option>
+          <option value="de">DE</option>
+          <option value="fr">FR</option>
+        </select>
+        <span id="statusBadge" class="status-badge" data-i18n="statusNormal">Normal</span>
+      </div>
     </header>
 
     <section class="tab-card" id="currentTabCard">
@@ -34,92 +47,205 @@
 
     <div id="errorBanner" class="notice notice-error hidden"></div>
 
-    <main id="controlsArea" class="card controls-card">
-      <div class="volume-display-row">
-        <div class="volume-label" data-i18n="volumeLabel">Volume</div>
-        <div id="volumeValue" class="volume-value">100<span>%</span></div>
-      </div>
+    <nav class="nav-tabs" role="tablist">
+      <button id="navMainBtn" class="nav-tab active" type="button" role="tab" aria-selected="true" data-tab="main" data-i18n="tabMain">Main</button>
+      <button id="navEqBtn" class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="eq" data-i18n="tabEq">EQ &amp; Audio</button>
+    </nav>
 
-      <div class="meter-wrap" data-i18n-title="meterTitle" title="Output audio level">
-        <div id="meterBar" class="meter-bar"></div>
-        <div id="clipDot" class="clip-dot hidden" data-i18n-title="clipTitle" title="Audio signal is clipping (enable Limiter to prevent distortion)"></div>
-      </div>
+    <!-- MAIN TAB PANEL -->
+    <div id="panelMain" class="tab-panel">
+      <main id="controlsArea" class="card controls-card">
+        <div class="volume-display-row">
+          <div class="volume-label" data-i18n="volumeLabel">Volume</div>
+          <div id="volumeValue" class="volume-value">100<span>%</span></div>
+        </div>
 
-      <div class="slider-wrap">
-        <input
-          id="volumeSlider"
-          type="range"
-          min="0"
-          max="2000"
-          step="1"
-          value="100"
-          data-i18n-aria-label="volumeSliderAria"
-          aria-label="Adjust volume level"
-        />
+        <div class="meter-wrap" data-i18n-title="meterTitle" title="Output audio level">
+          <div id="meterBar" class="meter-bar"></div>
+          <div id="clipDot" class="clip-dot hidden" data-i18n-title="clipTitle" title="Audio signal is clipping (enable Limiter to prevent distortion)"></div>
+        </div>
+
+        <div class="slider-wrap">
+          <input
+            id="volumeSlider"
+            type="range"
+            min="0"
+            max="2000"
+            step="1"
+            value="100"
+            data-i18n-aria-label="volumeSliderAria"
+            aria-label="Adjust volume level"
+          />
+          <div class="slider-ticks">
+            <span>0%</span>
+            <span>500%</span>
+            <span>1000%</span>
+            <span>1500%</span>
+            <span>2000%</span>
+          </div>
+        </div>
+
+        <div class="presets" id="presets">
+          <button class="preset-btn" data-vol="100" type="button">100%</button>
+          <button class="preset-btn" data-vol="200" type="button">200%</button>
+          <button class="preset-btn" data-vol="500" type="button">500%</button>
+          <button class="preset-btn" data-vol="1000" type="button">1000%</button>
+          <button class="preset-btn" data-vol="1500" type="button">1500%</button>
+          <button class="preset-btn" data-vol="2000" type="button">2000%</button>
+        </div>
+
+        <div class="action-row">
+          <button id="muteBtn" class="btn btn-secondary" type="button">
+            <span class="btn-icon" id="muteIcon">🔇</span>
+            <span id="muteText" data-i18n="btnMute">Mute</span>
+          </button>
+          <button id="resetBtn" class="btn btn-ghost" type="button" data-i18n-title="btnResetTitle" title="Reset volume to 100% and stop capturing this tab">
+            <span data-i18n="btnReset">Reset / Stop</span>
+          </button>
+        </div>
+      </main>
+
+      <section class="card toggles-card" id="togglesArea">
+        <div class="toggle-grid">
+          <label class="toggle-chip">
+            <div class="toggle-info">
+              <div class="toggle-title" data-i18n="bassTitle">Bass Boost</div>
+              <div class="toggle-desc" data-i18n="bassDesc">Enhance low frequencies</div>
+            </div>
+            <span class="switch switch-sm">
+              <input id="bassToggle" type="checkbox" />
+              <span class="slider-switch"></span>
+            </span>
+          </label>
+
+          <label class="toggle-chip">
+            <div class="toggle-info">
+              <div class="toggle-title" data-i18n="vocalTitle">Vocal Boost</div>
+              <div class="toggle-desc" data-i18n="vocalDesc">Boost speech clarity 2.4 kHz</div>
+            </div>
+            <span class="switch switch-sm">
+              <input id="vocalToggle" type="checkbox" />
+              <span class="slider-switch"></span>
+            </span>
+          </label>
+
+          <label class="toggle-chip">
+            <div class="toggle-info">
+              <div class="toggle-title" data-i18n="nightTitle">Night Mode</div>
+              <div class="toggle-desc" data-i18n="nightDesc">Lift quiet dialogue, tame peaks</div>
+            </div>
+            <span class="switch switch-sm">
+              <input id="nightToggle" type="checkbox" />
+              <span class="slider-switch"></span>
+            </span>
+          </label>
+
+          <label class="toggle-chip">
+            <div class="toggle-info">
+              <div class="toggle-title" data-i18n="limiterTitle">Limiter (Anti-clipping)</div>
+              <div class="toggle-desc" data-i18n="limiterDesc">Reduce distortion above 100%</div>
+            </div>
+            <span class="switch switch-sm">
+              <input id="limiterToggle" type="checkbox" checked />
+              <span class="slider-switch"></span>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card tabs-list-card">
+        <div class="section-header">
+          <span data-i18n="tabsSectionTitle">Audible / Boosted Tabs</span>
+          <span id="activeCountBadge" class="count-badge">0</span>
+        </div>
+        <div id="tabsList" class="tabs-list">
+          <div class="empty-state" data-i18n="tabsEmpty">No tabs are currently playing or boosted</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- EQ & AUDIO TAB PANEL -->
+    <div id="panelEq" class="tab-panel hidden">
+      <section class="card eq-card" id="eqArea">
+        <div class="section-header">
+          <span data-i18n="eqTitle">5-Band Equalizer</span>
+          <button id="eqResetBtn" class="mini-btn" type="button" data-i18n="eqReset">Flat</button>
+        </div>
+
+        <div class="eq-presets" id="eqPresets">
+          <button class="eq-preset-btn" data-eq="flat" type="button" data-i18n="eqPresetFlat">Flat</button>
+          <button class="eq-preset-btn" data-eq="music" type="button" data-i18n="eqPresetMusic">Music</button>
+          <button class="eq-preset-btn" data-eq="voice" type="button" data-i18n="eqPresetVoice">Voice</button>
+          <button class="eq-preset-btn" data-eq="movie" type="button" data-i18n="eqPresetMovie">Movie</button>
+          <button class="eq-preset-btn" data-eq="bass" type="button" data-i18n="eqPresetBass">Bass</button>
+          <button class="eq-preset-btn" data-eq="night" type="button" data-i18n="eqPresetNight">Night</button>
+        </div>
+
+        <div class="eq-bands">
+          <div class="eq-band">
+            <span class="eq-val" id="eqVal0">0dB</span>
+            <div class="eq-slider-box">
+              <input class="eq-slider" data-band="0" type="range" min="-12" max="12" step="1" value="0" aria-label="60 Hz" />
+            </div>
+            <span class="eq-freq">60Hz</span>
+          </div>
+          <div class="eq-band">
+            <span class="eq-val" id="eqVal1">0dB</span>
+            <div class="eq-slider-box">
+              <input class="eq-slider" data-band="1" type="range" min="-12" max="12" step="1" value="0" aria-label="230 Hz" />
+            </div>
+            <span class="eq-freq">230Hz</span>
+          </div>
+          <div class="eq-band">
+            <span class="eq-val" id="eqVal2">0dB</span>
+            <div class="eq-slider-box">
+              <input class="eq-slider" data-band="2" type="range" min="-12" max="12" step="1" value="0" aria-label="910 Hz" />
+            </div>
+            <span class="eq-freq">910Hz</span>
+          </div>
+          <div class="eq-band">
+            <span class="eq-val" id="eqVal3">0dB</span>
+            <div class="eq-slider-box">
+              <input class="eq-slider" data-band="3" type="range" min="-12" max="12" step="1" value="0" aria-label="3.6 kHz" />
+            </div>
+            <span class="eq-freq">3.6kHz</span>
+          </div>
+          <div class="eq-band">
+            <span class="eq-val" id="eqVal4">0dB</span>
+            <div class="eq-slider-box">
+              <input class="eq-slider" data-band="4" type="range" min="-12" max="12" step="1" value="0" aria-label="14 kHz" />
+            </div>
+            <span class="eq-freq">14kHz</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card channel-card" id="channelArea">
+        <div class="section-header">
+          <span data-i18n="channelTitle">Audio Channel</span>
+        </div>
+        <div class="segmented">
+          <button id="stereoBtn" class="seg-btn active" type="button" data-i18n="channelStereo">Stereo</button>
+          <button id="monoBtn" class="seg-btn" type="button" data-i18n="channelMono">Mono</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-header">
+          <span data-i18n="balanceTitle">Balance (L / R)</span>
+          <div class="balance-header-right">
+            <span id="balanceVal" class="balance-val">Center</span>
+            <button id="balanceResetBtn" class="mini-btn" type="button" data-i18n="balanceReset">Center</button>
+          </div>
+        </div>
+        <input id="balanceSlider" type="range" min="-100" max="100" step="1" value="0" aria-label="Balance L/R" />
         <div class="slider-ticks">
-          <span>0%</span>
-          <span>500%</span>
-          <span>1000%</span>
-          <span>1500%</span>
-          <span>2000%</span>
+          <span data-i18n="balanceLeft">L</span>
+          <span data-i18n="balanceCenter">Center</span>
+          <span data-i18n="balanceRight">R</span>
         </div>
-      </div>
-
-      <div class="presets" id="presets">
-        <button class="preset-btn" data-vol="100" type="button">100%</button>
-        <button class="preset-btn" data-vol="200" type="button">200%</button>
-        <button class="preset-btn" data-vol="500" type="button">500%</button>
-        <button class="preset-btn" data-vol="1000" type="button">1000%</button>
-        <button class="preset-btn" data-vol="1500" type="button">1500%</button>
-        <button class="preset-btn" data-vol="2000" type="button">2000%</button>
-      </div>
-
-      <div class="action-row">
-        <button id="muteBtn" class="btn btn-secondary" type="button">
-          <span class="btn-icon" id="muteIcon">🔇</span>
-          <span id="muteText" data-i18n="btnMute">Mute</span>
-        </button>
-        <button id="resetBtn" class="btn btn-ghost" type="button" data-i18n-title="btnResetTitle" title="Reset volume to 100% and stop capturing this tab">
-          <span data-i18n="btnReset">Reset / Stop</span>
-        </button>
-      </div>
-    </main>
-
-    <section class="card toggles-card" id="togglesArea">
-      <label class="toggle-item">
-        <div class="toggle-info">
-          <div class="toggle-title" data-i18n="bassTitle">Bass Boost</div>
-          <div class="toggle-desc" data-i18n="bassDesc">Enhance low frequencies for deeper sound</div>
-        </div>
-        <span class="switch">
-          <input id="bassToggle" type="checkbox" />
-          <span class="slider-switch"></span>
-        </span>
-      </label>
-
-      <div class="divider"></div>
-
-      <label class="toggle-item">
-        <div class="toggle-info">
-          <div class="toggle-title" data-i18n="limiterTitle">Limiter (Anti-clipping)</div>
-          <div class="toggle-desc" data-i18n="limiterDesc">Reduce distortion when boosting above 100%</div>
-        </div>
-        <span class="switch">
-          <input id="limiterToggle" type="checkbox" checked />
-          <span class="slider-switch"></span>
-        </span>
-      </label>
-    </section>
-
-    <section class="card tabs-list-card">
-      <div class="section-header">
-        <span data-i18n="tabsSectionTitle">Audible / Boosted Tabs</span>
-        <span id="activeCountBadge" class="count-badge">0</span>
-      </div>
-      <div id="tabsList" class="tabs-list">
-        <div class="empty-state" data-i18n="tabsEmpty">No tabs are currently playing or boosted</div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <footer class="footer">
       <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> <span data-i18n="footerVolume">Volume</span>

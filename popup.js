@@ -1,41 +1,90 @@
 'use strict';
 
+const LANG_PREF_KEY = 'uiLocale';
+const DEFAULT_EQ = [0, 0, 0, 0, 0];
+
+const EQ_PRESETS = {
+  flat: [0, 0, 0, 0, 0],
+  music: [4, 2, -1, 3, 5],
+  voice: [-3, 1, 5, 4, 1],
+  movie: [5, 2, 0, 3, 4],
+  bass: [8, 5, 0, -1, -1],
+  night: [-2, 1, 4, 2, -3],
+};
+
+let customMessages = null; // null = use chrome.i18n (auto)
+let activeLocale = 'auto';
+
 function t(key, substitutions) {
+  if (customMessages && customMessages[key]?.message) {
+    let msg = customMessages[key].message;
+    const entry = customMessages[key];
+    if (substitutions && entry.placeholders) {
+      const list = Array.isArray(substitutions) ? substitutions : [substitutions];
+      for (const [name, meta] of Object.entries(entry.placeholders)) {
+        const match = String(meta?.content || '').match(/^\$(\d+)$/);
+        if (match) {
+          const val = list[Number(match[1]) - 1] ?? '';
+          msg = msg.replace(new RegExp(`\\$${name}\\$`, 'gi'), String(val));
+        }
+      }
+    }
+    return msg;
+  }
   return chrome.i18n.getMessage(key, substitutions) || key;
 }
 
-function applyI18n() {
-  const uiLang = chrome.i18n.getUILanguage?.();
-  if (uiLang) {
-    document.documentElement.lang = uiLang;
+async function loadLocale(locale) {
+  activeLocale = locale || 'auto';
+  if (activeLocale === 'auto') {
+    customMessages = null;
+  } else {
+    try {
+      const url = chrome.runtime.getURL(`_locales/${activeLocale}/messages.json`);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Locale fetch failed');
+      customMessages = await res.json();
+    } catch (_) {
+      customMessages = null;
+      activeLocale = 'auto';
+    }
   }
+  applyI18n();
+}
+
+function applyI18n() {
+  const uiLang = activeLocale === 'auto'
+    ? (chrome.i18n.getUILanguage?.() || 'en')
+    : activeLocale.replace('_', '-');
+  document.documentElement.lang = uiLang;
 
   document.querySelectorAll('[data-i18n]').forEach((node) => {
     const key = node.dataset.i18n;
-    const msg = chrome.i18n.getMessage(key);
-    if (msg) {
+    const msg = t(key);
+    if (msg && msg !== key) {
       node.textContent = msg;
     }
   });
 
   document.querySelectorAll('[data-i18n-title]').forEach((node) => {
     const key = node.dataset.i18nTitle;
-    const msg = chrome.i18n.getMessage(key);
-    if (msg) {
+    const msg = t(key);
+    if (msg && msg !== key) {
       node.title = msg;
     }
   });
 
   document.querySelectorAll('[data-i18n-aria-label]').forEach((node) => {
     const key = node.dataset.i18nAriaLabel;
-    const msg = chrome.i18n.getMessage(key);
-    if (msg) {
+    const msg = t(key);
+    if (msg && msg !== key) {
       node.setAttribute('aria-label', msg);
     }
   });
 }
 
 const el = {
+  langSelect: document.getElementById('langSelect'),
   statusBadge: document.getElementById('statusBadge'),
   tabFavicon: document.getElementById('tabFavicon'),
   tabFaviconFallback: document.getElementById('tabFaviconFallback'),
@@ -43,8 +92,13 @@ const el = {
   tabHost: document.getElementById('tabHost'),
   restrictedBanner: document.getElementById('restrictedBanner'),
   errorBanner: document.getElementById('errorBanner'),
+  navTabs: document.querySelectorAll('.nav-tab'),
+  panelMain: document.getElementById('panelMain'),
+  panelEq: document.getElementById('panelEq'),
   controlsArea: document.getElementById('controlsArea'),
   togglesArea: document.getElementById('togglesArea'),
+  eqArea: document.getElementById('eqArea'),
+  channelArea: document.getElementById('channelArea'),
   volumeValue: document.getElementById('volumeValue'),
   meterBar: document.getElementById('meterBar'),
   clipDot: document.getElementById('clipDot'),
@@ -55,7 +109,17 @@ const el = {
   muteText: document.getElementById('muteText'),
   resetBtn: document.getElementById('resetBtn'),
   bassToggle: document.getElementById('bassToggle'),
+  vocalToggle: document.getElementById('vocalToggle'),
+  nightToggle: document.getElementById('nightToggle'),
   limiterToggle: document.getElementById('limiterToggle'),
+  eqResetBtn: document.getElementById('eqResetBtn'),
+  eqPresetBtns: document.querySelectorAll('.eq-preset-btn'),
+  eqSliders: document.querySelectorAll('.eq-slider'),
+  stereoBtn: document.getElementById('stereoBtn'),
+  monoBtn: document.getElementById('monoBtn'),
+  balanceSlider: document.getElementById('balanceSlider'),
+  balanceVal: document.getElementById('balanceVal'),
+  balanceResetBtn: document.getElementById('balanceResetBtn'),
   tabsList: document.getElementById('tabsList'),
   activeCountBadge: document.getElementById('activeCountBadge'),
 };
@@ -66,7 +130,12 @@ let state = {
   volume: 100,
   muted: false,
   bassBoost: false,
+  vocalBoost: false,
+  nightMode: false,
   limiter: true,
+  mono: false,
+  balance: 0,
+  eq: [...DEFAULT_EQ],
   active: false,
 };
 
@@ -115,6 +184,25 @@ function updateSliderFill(value) {
   el.volumeSlider.style.background = `${fillColor} 0 / ${pct}% 100% no-repeat, #27354f`;
 }
 
+function isEqEqual(a, b) {
+  return Array.isArray(a) && a.length === 5 && b.every((v, i) => Number(a[i]) === v);
+}
+
+function formatBalance(val) {
+  const n = Math.round(Number(val) || 0);
+  if (n === 0) return t('balanceCenter');
+  if (n < 0) return `${t('balanceLeft')} ${Math.abs(n)}%`;
+  return `${t('balanceRight')} ${n}%`;
+}
+
+function updateBalanceFill(val) {
+  const n = Math.max(-100, Math.min(100, Number(val) || 0));
+  const left = Math.min(50, 50 + n / 2);
+  const right = Math.max(50, 50 + n / 2);
+  el.balanceSlider.style.background =
+    `linear-gradient(90deg, #27354f 0%, #27354f ${left}%, #38bdf8 ${left}%, #6366f1 ${right}%, #27354f ${right}%, #27354f 100%)`;
+}
+
 function renderState() {
   const vol = Math.round(state.volume);
   el.volumeSlider.value = String(vol);
@@ -143,9 +231,46 @@ function renderState() {
   el.muteText.textContent = state.muted ? t('btnUnmute') : t('btnMute');
 
   el.bassToggle.checked = Boolean(state.bassBoost);
+  el.vocalToggle.checked = Boolean(state.vocalBoost);
+  el.nightToggle.checked = Boolean(state.nightMode);
   el.limiterToggle.checked = Boolean(state.limiter);
 
-  el.resetBtn.disabled = !state.active && vol === 100 && !state.muted && !state.bassBoost;
+  const eq = Array.isArray(state.eq) && state.eq.length === 5 ? state.eq : DEFAULT_EQ;
+  el.eqSliders.forEach((slider) => {
+    const idx = Number(slider.dataset.band);
+    const val = Math.round(Number(eq[idx]) || 0);
+    slider.value = String(val);
+    const label = document.getElementById(`eqVal${idx}`);
+    if (label) {
+      label.textContent = `${val > 0 ? '+' : ''}${val}dB`;
+    }
+    const pct = ((val + 12) / 24) * 100;
+    slider.style.background = `linear-gradient(90deg, #0ea5e9, #6366f1) 0 / ${pct}% 100% no-repeat, #27354f`;
+  });
+
+  el.eqPresetBtns.forEach((btn) => {
+    const preset = EQ_PRESETS[btn.dataset.eq];
+    btn.classList.toggle('selected', Boolean(preset && isEqEqual(eq, preset)));
+  });
+
+  el.stereoBtn.classList.toggle('active', !state.mono);
+  el.monoBtn.classList.toggle('active', Boolean(state.mono));
+
+  const bal = Math.round(Number(state.balance) || 0);
+  el.balanceSlider.value = String(bal);
+  el.balanceVal.textContent = formatBalance(bal);
+  updateBalanceFill(bal);
+
+  const hasEffect =
+    vol !== 100 ||
+    state.muted ||
+    state.bassBoost ||
+    state.vocalBoost ||
+    state.nightMode ||
+    state.mono ||
+    bal !== 0 ||
+    !isEqEqual(eq, DEFAULT_EQ);
+  el.resetBtn.disabled = !state.active && !hasEffect;
 
   el.statusBadge.classList.remove('active', 'muted');
   if (!state.active) {
@@ -186,7 +311,6 @@ async function applyUpdates(updates) {
   state = { ...state, ...updates };
   renderState();
 
-  // If already capturing, push updates directly.
   if (state.active && !startPromise) {
     const res = await sendBg({
       action: 'update-tab',
@@ -207,13 +331,11 @@ async function applyUpdates(updates) {
     }
   }
 
-  // If a capture start is currently in flight, queue latest updates.
   if (startPromise) {
     pendingUpdates = { ...(pendingUpdates || {}), ...updates };
     return;
   }
 
-  // Start capturing this tab for the first time.
   startPromise = (async () => {
     try {
       const streamId = await getTabStreamId(currentTab.id);
@@ -221,7 +343,12 @@ async function applyUpdates(updates) {
         volume: state.volume,
         muted: state.muted,
         bassBoost: state.bassBoost,
+        vocalBoost: state.vocalBoost,
+        nightMode: state.nightMode,
         limiter: state.limiter,
+        mono: state.mono,
+        balance: state.balance,
+        eq: state.eq,
         ...updates,
       };
       const res = await sendBg({
@@ -238,7 +365,6 @@ async function applyUpdates(updates) {
       startMeterPolling();
       refreshTabsOverview();
 
-      // Apply any queued slider/toggle updates made while initializing.
       if (pendingUpdates) {
         const queued = pendingUpdates;
         pendingUpdates = null;
@@ -274,6 +400,11 @@ async function stopCurrentTab() {
     volume: 100,
     muted: false,
     bassBoost: false,
+    vocalBoost: false,
+    nightMode: false,
+    mono: false,
+    balance: 0,
+    eq: [...DEFAULT_EQ],
     active: false,
   };
   el.meterBar.style.width = '0%';
@@ -364,7 +495,18 @@ async function refreshTabsOverview() {
           e.stopPropagation();
           await sendBg({ action: 'stop-tab', tabId: tab.id });
           if (tab.id === currentTab?.id) {
-            state = { ...state, volume: 100, muted: false, bassBoost: false, active: false };
+            state = {
+              ...state,
+              volume: 100,
+              muted: false,
+              bassBoost: false,
+              vocalBoost: false,
+              nightMode: false,
+              mono: false,
+              balance: 0,
+              eq: [...DEFAULT_EQ],
+              active: false,
+            };
             renderState();
           }
           refreshTabsOverview();
@@ -383,10 +525,38 @@ async function refreshTabsOverview() {
   }
 }
 
+function switchTab(name) {
+  const showEq = name === 'eq';
+  el.panelMain.classList.toggle('hidden', showEq);
+  el.panelEq.classList.toggle('hidden', !showEq);
+  el.navTabs.forEach((btn) => {
+    const active = btn.dataset.tab === name;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+}
+
 function bindEvents() {
+  el.langSelect.addEventListener('change', async () => {
+    const chosen = el.langSelect.value;
+    await chrome.storage.local.set({ [LANG_PREF_KEY]: chosen });
+    await loadLocale(chosen);
+    if (!currentTab) {
+      el.tabTitle.textContent = t('noActiveTab');
+    } else if (!currentTab.title) {
+      el.tabTitle.textContent = t('untitledTab');
+    }
+    renderState();
+    refreshTabsOverview();
+  });
+
+  el.navTabs.forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
   el.volumeSlider.addEventListener('input', () => {
     const vol = Number(el.volumeSlider.value);
-    applyUpdates({ volume: vol, muted: vol === 0 ? true : false });
+    applyUpdates({ volume: vol, muted: vol === 0 });
   });
 
   el.presets.forEach((btn) => {
@@ -412,14 +582,59 @@ function bindEvents() {
     applyUpdates({ bassBoost: el.bassToggle.checked });
   });
 
+  el.vocalToggle.addEventListener('change', () => {
+    applyUpdates({ vocalBoost: el.vocalToggle.checked });
+  });
+
+  el.nightToggle.addEventListener('change', () => {
+    applyUpdates({ nightMode: el.nightToggle.checked });
+  });
+
   el.limiterToggle.addEventListener('change', () => {
     if (state.active) {
       applyUpdates({ limiter: el.limiterToggle.checked });
     } else {
-      // Save preference for future captures without starting capture immediately.
       chrome.storage.local.set({ defaultLimiter: el.limiterToggle.checked });
       state.limiter = el.limiterToggle.checked;
     }
+  });
+
+  el.eqSliders.forEach((slider) => {
+    slider.addEventListener('input', () => {
+      const idx = Number(slider.dataset.band);
+      const nextEq = [...(state.eq || DEFAULT_EQ)];
+      nextEq[idx] = Number(slider.value);
+      applyUpdates({ eq: nextEq });
+    });
+  });
+
+  el.eqPresetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const preset = EQ_PRESETS[btn.dataset.eq];
+      if (preset) {
+        applyUpdates({ eq: [...preset] });
+      }
+    });
+  });
+
+  el.eqResetBtn.addEventListener('click', () => {
+    applyUpdates({ eq: [...DEFAULT_EQ] });
+  });
+
+  el.stereoBtn.addEventListener('click', () => {
+    applyUpdates({ mono: false });
+  });
+
+  el.monoBtn.addEventListener('click', () => {
+    applyUpdates({ mono: true });
+  });
+
+  el.balanceSlider.addEventListener('input', () => {
+    applyUpdates({ balance: Number(el.balanceSlider.value) });
+  });
+
+  el.balanceResetBtn.addEventListener('click', () => {
+    applyUpdates({ balance: 0 });
   });
 
   window.addEventListener('pagehide', () => {
@@ -431,7 +646,11 @@ function bindEvents() {
 }
 
 async function init() {
-  applyI18n();
+  const pref = await chrome.storage.local.get(LANG_PREF_KEY);
+  const savedLocale = pref?.[LANG_PREF_KEY] || 'auto';
+  el.langSelect.value = savedLocale;
+  await loadLocale(savedLocale);
+
   bindEvents();
 
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -441,6 +660,8 @@ async function init() {
     el.tabTitle.textContent = t('noActiveTab');
     el.controlsArea.classList.add('disabled-area');
     el.togglesArea.classList.add('disabled-area');
+    el.eqArea.classList.add('disabled-area');
+    el.channelArea.classList.add('disabled-area');
     return;
   }
 
@@ -462,10 +683,16 @@ async function init() {
     el.restrictedBanner.classList.remove('hidden');
     el.controlsArea.classList.add('disabled-area');
     el.togglesArea.classList.add('disabled-area');
+    el.eqArea.classList.add('disabled-area');
+    el.channelArea.classList.add('disabled-area');
   } else {
     const res = await sendBg({ action: 'get-state', tabId: currentTab.id });
     if (res?.ok && res.state) {
-      state = res.state;
+      state = {
+        ...state,
+        ...res.state,
+        eq: Array.isArray(res.state.eq) && res.state.eq.length === 5 ? res.state.eq : [...DEFAULT_EQ],
+      };
     }
     if (state.active) {
       startMeterPolling();

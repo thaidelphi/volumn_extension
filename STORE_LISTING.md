@@ -1,11 +1,13 @@
 # คู่มือส่งขึ้น Chrome Web Store (และ Edge Add-ons)
 
 ไฟล์แพ็กเกจพร้อมอัปโหลดอยู่ที่:
-- `dist/volume-booster-v1.0.0.zip`
+- `dist/volume-booster-v1.1.0.zip`
 
 รูปภาพสำหรับหน้าร้านค้าอยู่ที่:
 - `store-assets/promo-small-440x280.png` — Small promo tile (440×280, PNG 24-bit ไม่มี alpha)
-- `store-assets/screenshot-1280x800.png` — Screenshot หน้าร้าน (1280×800, PNG 24-bit ไม่มี alpha)
+- `store-assets/screenshot-1-main-1280x800.png` — Screenshot หน้าควบคุมหลัก (1280×800, PNG 24-bit ไม่มี alpha)
+- `store-assets/screenshot-2-eq-1280x800.png` — Screenshot หน้า Equalizer 5 แบนด์ & Mono/Balance (1280×800)
+- `store-assets/screenshot-3-multilang-1280x800.png` — Screenshot หน้าภาษาไทย & Night Mode (1280×800)
 - `icons/icon128.png` — Store icon (128×128 PNG)
 
 ---
@@ -39,12 +41,15 @@ Volume Booster lets you amplify website audio up to 2000% independently for each
 Key Features:
 • Per-Tab Volume Boost (0% – 2000%): Adjust any tab independently with smooth real-time control and quick preset buttons (100%, 200%, 500%, 1000%, 1500%, 2000%).
 • Works Across Websites: Powered by Chrome's official tabCapture and Web Audio API (compatible with YouTube, Twitch, Facebook, streaming sites, and cross-origin players).
+• 5-Band Equalizer (60Hz – 14kHz, ±12 dB): Customize sound with presets (Flat, Music, Voice, Movie, Bass, Night).
+• Stereo / Mono & Balance (L/R): Fix one-sided audio clips or adjust left/right balance effortlessly.
+• Vocal Boost & Night Mode: Enhance speech clarity (2.4 kHz), lift quiet dialogue, and tame sudden loud spikes.
 • Bass Boost: Enhance low frequencies (120 Hz low-shelf filter) for richer, deeper sound.
 • Anti-Clipping Limiter: Built-in DynamicsCompressorNode helps prevent harsh distortion when boosting above 100%.
 • Live Output Meter: Visualizes real-time output level with a clipping warning indicator.
 • Audible & Boosted Tabs List: Quickly see which tabs are playing audio or boosted, jump to them, or stop boosting with one click.
 • Keyboard Shortcuts: Alt+Shift+Up (+25%), Alt+Shift+Down (-25%), Alt+Shift+M (Mute/Unmute).
-• Automatic Multi-Language Support: Automatically adapts to your browser language (English, Thai, Simplified Chinese, Japanese, Korean, Spanish, German, and French).
+• Multi-Language Support + Popup Language Switcher: Auto-detects your browser language or switch manually between English, Thai, Simplified Chinese, Japanese, Korean, Spanish, German, and French.
 
 Privacy First:
 • 100% local audio processing in memory.

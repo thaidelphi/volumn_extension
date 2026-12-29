@@ -1,117 +1,189 @@
 {
-  "extName": {
-    "message": "Volume Booster"
-  },
-  "extDescription": {
-    "message": "Aumenta el volumen de los sitios web hasta un 2000% por pestaña con refuerzo de graves y limitador."
-  },
-  "cmdVolumeUp": {
-    "message": "Subir el volumen de la pestaña actual +25%"
-  },
-  "cmdVolumeDown": {
-    "message": "Bajar el volumen de la pestaña actual -25%"
-  },
-  "cmdToggleMute": {
-    "message": "Silenciar o activar la pestaña actual"
-  },
-  "appSubtitle": {
-    "message": "Amplificador de audio web"
-  },
-  "statusNormal": {
-    "message": "Normal"
-  },
-  "statusActive": {
-    "message": "Amplificando"
-  },
-  "statusMuted": {
-    "message": "Silenciado"
-  },
-  "loadingTab": {
-    "message": "Cargando..."
-  },
-  "noActiveTab": {
-    "message": "No se encontró ninguna pestaña activa"
-  },
-  "untitledTab": {
-    "message": "Pestaña sin título"
-  },
-  "restrictedNotice": {
-    "message": "No se puede amplificar el audio en páginas del sistema del navegador. Cambia a un sitio web como YouTube."
-  },
-  "volumeLabel": {
-    "message": "Volumen"
-  },
-  "volumeSliderAria": {
-    "message": "Ajustar el nivel de volumen"
-  },
-  "meterTitle": {
-    "message": "Nivel de audio de salida"
-  },
-  "clipTitle": {
-    "message": "La señal satura (activa el limitador para evitar distorsión)"
-  },
-  "btnMute": {
-    "message": "Silenciar"
-  },
-  "btnUnmute": {
-    "message": "Activar"
-  },
-  "btnReset": {
-    "message": "Restablecer"
-  },
-  "btnResetTitle": {
-    "message": "Restablecer al 100% y detener la captura en esta pestaña"
-  },
-  "bassTitle": {
-    "message": "Refuerzo de graves"
-  },
-  "bassDesc": {
-    "message": "Realza las frecuencias bajas para un sonido más profundo"
-  },
-  "limiterTitle": {
-    "message": "Limitador (Antidistorsión)"
-  },
-  "limiterDesc": {
-    "message": "Reduce la distorsión al superar el 100%"
-  },
-  "tabsSectionTitle": {
-    "message": "Pestañas con audio / amplificadas"
-  },
-  "tabsEmpty": {
-    "message": "No hay pestañas reproduciendo ni amplificando audio"
-  },
-  "tabRowSwitchTitle": {
-    "message": "Haz clic para cambiar a esta pestaña"
-  },
-  "btnStop": {
-    "message": "Parar"
-  },
-  "footerVolume": {
-    "message": "Volumen"
-  },
-  "footerMute": {
-    "message": "Silencio"
-  },
-  "errNoPermission": {
-    "message": "No se concedió permiso para capturar el audio de esta pestaña"
-  },
-  "errStartCapture": {
-    "message": "No se pudo iniciar la amplificación de esta pestaña"
-  },
-  "errCaptureFailed": {
-    "message": "No se pudo capturar el audio: $ERROR$",
-    "placeholders": {
-      "error": {
-        "content": "$1"
-      }
-    }
-  },
-  "errGeneric": {
-    "message": "Error: $ERROR$",
-    "placeholders": {
-      "error": {
-        "content": "$1"
-      }
-    }
-  }
+    "extName":  {
+                    "message":  "Volume Booster"
+                },
+    "extDescription":  {
+                           "message":  "Aumenta el volumen de los sitios web hasta un 2000% por pestaña con refuerzo de graves y limitador."
+                       },
+    "cmdVolumeUp":  {
+                        "message":  "Subir el volumen de la pestaña actual +25%"
+                    },
+    "cmdVolumeDown":  {
+                          "message":  "Bajar el volumen de la pestaña actual -25%"
+                      },
+    "cmdToggleMute":  {
+                          "message":  "Silenciar o activar la pestaña actual"
+                      },
+    "appSubtitle":  {
+                        "message":  "Amplificador de audio web"
+                    },
+    "statusNormal":  {
+                         "message":  "Normal"
+                     },
+    "statusActive":  {
+                         "message":  "Amplificando"
+                     },
+    "statusMuted":  {
+                        "message":  "Silenciado"
+                    },
+    "loadingTab":  {
+                       "message":  "Cargando..."
+                   },
+    "noActiveTab":  {
+                        "message":  "No se encontró ninguna pestaña activa"
+                    },
+    "untitledTab":  {
+                        "message":  "Pestaña sin título"
+                    },
+    "restrictedNotice":  {
+                             "message":  "No se puede amplificar el audio en páginas del sistema del navegador. Cambia a un sitio web como YouTube."
+                         },
+    "volumeLabel":  {
+                        "message":  "Volumen"
+                    },
+    "volumeSliderAria":  {
+                             "message":  "Ajustar el nivel de volumen"
+                         },
+    "meterTitle":  {
+                       "message":  "Nivel de audio de salida"
+                   },
+    "clipTitle":  {
+                      "message":  "La señal satura (activa el limitador para evitar distorsión)"
+                  },
+    "btnMute":  {
+                    "message":  "Silenciar"
+                },
+    "btnUnmute":  {
+                      "message":  "Activar"
+                  },
+    "btnReset":  {
+                     "message":  "Restablecer"
+                 },
+    "btnResetTitle":  {
+                          "message":  "Restablecer al 100% y detener la captura en esta pestaña"
+                      },
+    "bassTitle":  {
+                      "message":  "Refuerzo de graves"
+                  },
+    "bassDesc":  {
+                     "message":  "Realza las frecuencias bajas para un sonido más profundo"
+                 },
+    "limiterTitle":  {
+                         "message":  "Limitador (Antidistorsión)"
+                     },
+    "limiterDesc":  {
+                        "message":  "Reduce la distorsión al superar el 100%"
+                    },
+    "tabsSectionTitle":  {
+                             "message":  "Pestañas con audio / amplificadas"
+                         },
+    "tabsEmpty":  {
+                      "message":  "No hay pestañas reproduciendo ni amplificando audio"
+                  },
+    "tabRowSwitchTitle":  {
+                              "message":  "Haz clic para cambiar a esta pestaña"
+                          },
+    "btnStop":  {
+                    "message":  "Parar"
+                },
+    "footerVolume":  {
+                         "message":  "Volumen"
+                     },
+    "footerMute":  {
+                       "message":  "Silencio"
+                   },
+    "errNoPermission":  {
+                            "message":  "No se concedió permiso para capturar el audio de esta pestaña"
+                        },
+    "errStartCapture":  {
+                            "message":  "No se pudo iniciar la amplificación de esta pestaña"
+                        },
+    "errCaptureFailed":  {
+                             "message":  "No se pudo capturar el audio: $ERROR$",
+                             "placeholders":  {
+                                                  "error":  {
+                                                                "content":  "$1"
+                                                            }
+                                              }
+                         },
+    "errGeneric":  {
+                       "message":  "Error: $ERROR$",
+                       "placeholders":  {
+                                            "error":  {
+                                                          "content":  "$1"
+                                                      }
+                                        }
+                   },
+    "balanceCenter":  {
+                          "message":  "Centro"
+                      },
+    "balanceLeft":  {
+                        "message":  "I"
+                    },
+    "balanceReset":  {
+                         "message":  "Centro"
+                     },
+    "balanceRight":  {
+                         "message":  "D"
+                     },
+    "balanceTitle":  {
+                         "message":  "Balance (I / D)"
+                     },
+    "channelMono":  {
+                        "message":  "Mono"
+                    },
+    "channelStereo":  {
+                          "message":  "Estéreo"
+                      },
+    "channelTitle":  {
+                         "message":  "Canal de audio"
+                     },
+    "eqPresetBass":  {
+                         "message":  "Graves"
+                     },
+    "eqPresetFlat":  {
+                         "message":  "Plano"
+                     },
+    "eqPresetMovie":  {
+                          "message":  "Cine"
+                      },
+    "eqPresetMusic":  {
+                          "message":  "Música"
+                      },
+    "eqPresetNight":  {
+                          "message":  "Noche"
+                      },
+    "eqPresetVoice":  {
+                          "message":  "Voz"
+                      },
+    "eqReset":  {
+                    "message":  "Plano"
+                },
+    "eqTitle":  {
+                    "message":  "Ecualizador de 5 bandas"
+                },
+    "langAuto":  {
+                     "message":  "Auto"
+                 },
+    "langSelectTitle":  {
+                            "message":  "Idioma de la interfaz"
+                        },
+    "nightDesc":  {
+                      "message":  "Eleva diálogos bajos y suaviza picos fuertes"
+                  },
+    "nightTitle":  {
+                       "message":  "Modo noche"
+                   },
+    "tabEq":  {
+                  "message":  "EQ y audio"
+              },
+    "tabMain":  {
+                    "message":  "Principal"
+                },
+    "vocalDesc":  {
+                      "message":  "Mejora la claridad de la voz en 2.4 kHz"
+                  },
+    "vocalTitle":  {
+                       "message":  "Realce de voz"
+                   }
 }
